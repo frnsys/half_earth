@@ -136,7 +136,7 @@ pub struct Upgrade {
     pub active: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Project {
     pub id: Id,
     pub name: String,
@@ -168,6 +168,37 @@ pub struct Project {
 
     pub flavor: ProjectFlavor,
     pub notes: String,
+}
+impl Default for Project {
+    fn default() -> Self {
+        Self {
+            id: Default::default(),
+            name: Default::default(),
+            kind: Default::default(),
+            group: Default::default(),
+            ongoing: false,
+            gradual: false,
+            locked: false,
+            cost: 0,
+            base_cost: Default::default(),
+            cost_modifier: 1.,
+            progress: 0.,
+            points: 0,
+            estimate: 0,
+            status: Default::default(),
+            level: 0,
+            completed_at: Default::default(),
+            required_majority: Default::default(),
+            effects: Default::default(),
+            outcomes: Default::default(),
+            upgrades: Default::default(),
+            active_outcome: Default::default(),
+            supporters: Default::default(),
+            opposers: Default::default(),
+            flavor: Default::default(),
+            notes: Default::default(),
+        }
+    }
 }
 
 impl Display for Project {
