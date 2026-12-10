@@ -6,7 +6,10 @@ use hes_engine::{flavor::Image, *};
 use hes_images::flavor_image;
 use strum::IntoEnumIterator;
 
-use crate::parts::{self, flex_justified};
+use crate::{
+    images,
+    parts::{self, flex_justified},
+};
 
 const FADED: u8 = 96;
 
@@ -204,14 +207,21 @@ impl Editable for &mut Option<Image> {
     fn edit(self, ui: &mut egui::Ui) {
         if let Some(image) = self {
             ui.add(edit(image));
+            if ui.button("Remove image").clicked() {
+                *self = None;
+            }
         } else {
             // Create an empty placeholder
-            let desired_size = egui::vec2(360.0, 360.0);
+            let desired_size = egui::vec2(360.0, 240.0);
             let (rect, _) = ui.allocate_exact_size(desired_size, egui::Sense::hover());
             let mut child_ui = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(
                 egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
             ));
             child_ui.label(RichText::new("(no image)").color(Color32::from_gray(96)));
+
+            if ui.button("Add image").clicked() {
+                *self = Some(Image::default());
+            }
         }
     }
 }
@@ -268,6 +278,14 @@ impl Editable for &mut Image {
                 flavor_image(self)
                     .max_size(desired_size)
             );
+
+            let id = ui.id().with("image-picker");
+            if ui.button("Choose image…").clicked() {
+                images::open(id);
+            }
+            if let Some(data) = images::update(ui.ctx(), id) {
+                self.data = data;
+            }
 
             ui.add(edit(&mut self.attribution).label("Attribution").inline());
             ui.add(parts::help("Images will be bundled with your exported world, so it's recommended that you make sure they aren't too big. Recommended size is 360x240."));

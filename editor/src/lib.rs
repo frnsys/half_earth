@@ -1,4 +1,5 @@
 mod files;
+mod images;
 mod inputs;
 mod parts;
 mod tabs;
